@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<!-- saved from url=(0038)https://deepika-portfolio1.vercel.app/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amarneni Deepika Rani — Full Stack Java Developer</title>
+<link href="./Amarneni Deepika Rani — Full Stack Java Developer_files/css2" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+:root{
+  --ink:#0f0f14;
+  --ink2:#2a2a35;
+  --ink3:#52525e;
+  --ink4:#9090a0;
+  --paper:#fafaf8;
+  --paper2:#f3f2ef;
+  --paper3:#eceae4;
+  --line:#e0deda;
+  --line2:#cccac4;
+  --accent:#1a56db;
+  --accent-lt:#dce8ff;
+  --accent-dk:#0e3a9a;
+  --teal:#0d7a6a;
+  --teal-lt:#d1f5ee;
+  --amber:#b85c00;
+  --amber-lt:#fef0db;
+  --rose:#be2b5e;
+  --rose-lt:#fde8f0;
+  --r:8px;
+  --r-lg:14px;
+  --r-xl:20px;
+  --sh: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.07);
+  --sh-lg: 0 4px 12px rgba(0,0,0,0.06), 0 16px 48px rgba(0,0,0,0.1);
+  --font-head:'Fraunces',serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+/* ── EDIT TOOLBAR ── */
+#edit-bar{
+  position:fixed;bottom:28px;right:28px;z-index:9999;
+  display:flex;align-items:center;gap:8px;
+  background:var(--ink);color:#fff;
+  border-radius:50px;padding:8px 8px 8px 16px;
+  box-shadow:var(--sh-lg);
+  font-family:var(--font-mono);font-size:12px;
+}
+#edit-bar .hint{color:rgba(255,255,255,0.5);letter-spacing:0.04em;padding-right:4px}
+#edit-bar button{
+  background:none;border:1.5px solid rgba(255,255,255,0.15);
+  color:#fff;font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;
+  padding:6px 14px;border-radius:30px;cursor:pointer;transition:all .2s;
+}
+#edit-bar button:hover{border-color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.08)}
+#edit-bar button.on{background:#fff;color:var(--ink);border-color:#fff}
+#export-btn{display:none;background:var(--accent)!important;border-color:var(--accent)!important}
+body.editing [contenteditable=true]{
+  outline:1.5px dashed rgba(26,86,219,0.35);
+  border-radius:3px;cursor:text;
+  transition:outline .15s,background .15s;
+}
+body.editing [contenteditable=true]:hover{outline-color:var(--accent);background:rgba(26,86,219,0.03)}
+body.editing [contenteditable=true]:focus{outline:2px solid var(--accent);background:rgba(26,86,219,0.05)}
+body.editing .add-tag-btn{display:inline-flex!important}
+body.editing .project-add{display:flex!important}
+
+/* ── TOP NAV ── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(250,250,248,0.88);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1160px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:64px;
+}
+.nav-logo{
+  font-family:var(--font-head);font-size:18px;font-weight:600;
+  color:var(--ink);text-decoration:none;letter-spacing:-0.02em;
+}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:4px}
+.nav-links a{
+  font-size:13px;font-weight:500;color:var(--ink3);
+  text-decoration:none;padding:6px 14px;border-radius:6px;
+  transition:background .15s,color .15s;letter-spacing:0.01em;
+}
+.nav-links a:hover{background:var(--paper3);color:var(--ink)}
+.nav-cta{
+  font-size:13px;font-weight:600;color:#fff;
+  background:var(--ink);padding:8px 20px;border-radius:8px;
+  text-decoration:none;transition:background .15s;letter-spacing:0.01em;
+}
+.nav-cta:hover{background:var(--ink2)}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1160px;margin:0 auto;padding:0 48px}
+
+/* ── HERO ── */
+#hero{
+  padding:160px 48px 100px;
+  max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 380px;gap:80px;align-items:center;
+}
+.hero-left{}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--teal-lt);color:var(--teal);
+  border:1px solid rgba(13,122,106,0.2);
+  border-radius:30px;padding:5px 14px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;
+  text-transform:uppercase;margin-bottom:28px;
+}
+.hero-badge .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--teal);
+  animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-name{
+  font-family:var(--font-head);
+  font-size:clamp(48px,5.5vw,80px);
+  font-weight:400;line-height:1.05;
+  letter-spacing:-0.03em;color:var(--ink);
+  margin-bottom:8px;
+}
+.hero-name em{font-style:italic;color:var(--accent)}
+.hero-role{
+  font-family:var(--font-head);font-style:italic;
+  font-size:clamp(18px,2.2vw,26px);font-weight:300;
+  color:var(--ink3);margin-bottom:28px;letter-spacing:-0.01em;
+}
+.hero-desc{
+  font-size:15.5px;color:var(--ink3);line-height:1.85;
+  max-width:520px;margin-bottom:40px;font-weight:400;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:52px}
+.btn-dark{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ink);color:#fff;
+  padding:12px 24px;border-radius:10px;
+  font-size:13.5px;font-weight:600;text-decoration:none;
+  transition:background .15s,transform .15s;letter-spacing:0.01em;
+  border:none;cursor:pointer;
+}
+.btn-dark:hover{background:var(--ink2);transform:translateY(-1px)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--ink);
+  padding:12px 24px;border-radius:10px;
+  border:1.5px solid var(--line2);
+  font-size:13.5px;font-weight:600;text-decoration:none;
+  transition:border-color .15s,background .15s;letter-spacing:0.01em;
+  cursor:pointer;
+}
+.btn-outline:hover{border-color:var(--ink);background:var(--paper2)}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-family:var(--font-mono);font-size:11.5px;
+  padding:5px 12px;border-radius:6px;
+  background:var(--paper2);border:1px solid var(--line);
+  color:var(--ink3);letter-spacing:0.03em;
+}
+
+/* hero right card */
+.hero-card{
+  background:#fff;border:1px solid var(--line);
+  border-radius:var(--r-xl);box-shadow:var(--sh-lg);
+  padding:36px 32px;position:relative;overflow:hidden;
+}
+.hero-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--teal));
+}
+.hc-avatar{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent-lt),var(--teal-lt));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-size:26px;font-weight:600;
+  color:var(--accent);margin-bottom:20px;
+  border:2px solid var(--line);
+}
+.hc-name{font-family:var(--font-head);font-size:20px;font-weight:500;margin-bottom:4px;letter-spacing:-0.02em}
+.hc-title{font-size:13px;color:var(--ink3);margin-bottom:24px;font-family:var(--font-mono)}
+.hc-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.hc-stat{
+  background:var(--paper2);border-radius:10px;
+  padding:14px 16px;border:1px solid var(--line);
+}
+.hc-stat-num{font-family:var(--font-head);font-size:28px;font-weight:500;color:var(--ink);line-height:1}
+.hc-stat-lbl{font-size:11px;font-family:var(--font-mono);color:var(--ink4);margin-top:4px;letter-spacing:0.05em}
+.hc-divider{height:1px;background:var(--line);margin:0 0 20px}
+.hc-info{display:flex;flex-direction:column;gap:10px}
+.hc-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink3)}
+.hc-icon{width:28px;height:28px;background:var(--paper2);border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+
+/* ── SECTION ── */
+.section{padding:96px 0}
+.section-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:16px;
+}
+.section-label::before{content:'';width:20px;height:1.5px;background:var(--accent);display:block}
+.section-heading{
+  font-family:var(--font-head);
+  font-size:clamp(32px,4vw,52px);
+  font-weight:400;letter-spacing:-0.03em;
+  line-height:1.1;color:var(--ink);margin-bottom:8px;
+}
+.section-sub{font-size:15px;color:var(--ink4);max-width:520px;line-height:1.7;margin-bottom:56px}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.about-text p{font-size:15.5px;color:var(--ink3);line-height:1.9;margin-bottom:18px}
+.about-text p:last-child{margin-bottom:0}
+.about-cards{display:flex;flex-direction:column;gap:14px}
+.about-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:20px 22px;box-shadow:var(--sh);
+  display:flex;align-items:flex-start;gap:16px;
+}
+.ac-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.ac-title{font-size:13.5px;font-weight:600;margin-bottom:3px;color:var(--ink)}
+.ac-desc{font-size:12.5px;color:var(--ink4);line-height:1.6;font-family:var(--font-mono)}
+
+/* ── SKILLS ── */
+.skills-layout{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skill-group{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:28px 26px;box-shadow:var(--sh);
+  transition:box-shadow .2s,transform .2s;
+}
+.skill-group:hover{box-shadow:var(--sh-lg);transform:translateY(-2px)}
+.sg-top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.sg-icon{
+  width:38px;height:38px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;
+}
+.sg-label{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:0.01em}
+.sg-sub{font-size:11.5px;color:var(--ink4);font-family:var(--font-mono);margin-top:1px}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:7px}
+.tag{
+  font-size:12px;font-family:var(--font-mono);
+  padding:5px 11px;border-radius:6px;
+  background:var(--paper2);border:1px solid var(--line);
+  color:var(--ink2);cursor:default;transition:border-color .15s,background .15s;
+}
+.tag:hover{border-color:var(--accent);background:var(--accent-lt);color:var(--accent-dk)}
+.add-tag-btn{
+  display:none;align-items:center;gap:4px;
+  font-size:11px;font-family:var(--font-mono);color:var(--accent);
+  padding:5px 11px;border-radius:6px;
+  background:var(--accent-lt);border:1px dashed rgba(26,86,219,0.4);
+  cursor:pointer;transition:background .15s;
+}
+.add-tag-btn:hover{background:rgba(26,86,219,0.12)}
+
+/* ── PROJECTS ── */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pcard{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  overflow:hidden;box-shadow:var(--sh);
+  transition:box-shadow .25s,transform .25s;
+  display:flex;flex-direction:column;
+}
+.pcard:hover{box-shadow:var(--sh-lg);transform:translateY(-4px)}
+.pcard-stripe{height:4px}
+.pcard-body{padding:24px 22px 16px;flex:1}
+.pcard-kicker{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--ink4);margin-bottom:10px;
+}
+.pcard-title{font-family:var(--font-head);font-size:18px;font-weight:500;letter-spacing:-0.02em;color:var(--ink);margin-bottom:10px;line-height:1.3}
+.pcard-desc{font-size:13.5px;color:var(--ink3);line-height:1.75;margin-bottom:16px}
+.pcard-features{list-style:none;margin-bottom:16px}
+.pcard-features li{
+  font-size:12.5px;color:var(--ink3);padding:3px 0 3px 16px;
+  position:relative;line-height:1.5;
+}
+.pcard-features li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:11px}
+.pcard-foot{padding:14px 22px 20px;border-top:1px solid var(--line)}
+.pcard-stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack-tag{
+  font-size:11px;font-family:var(--font-mono);
+  padding:3px 9px;border-radius:5px;letter-spacing:0.02em;
+}
+
+/* ── EDUCATION ── */
+.edu-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:36px 40px;box-shadow:var(--sh);
+  display:grid;grid-template-columns:1fr auto;align-items:start;gap:32px;
+}
+.edu-badge{
+  width:52px;height:52px;border-radius:12px;
+  background:var(--accent-lt);display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:16px;border:1px solid rgba(26,86,219,0.15);
+}
+.edu-degree{font-family:var(--font-head);font-size:22px;font-weight:500;letter-spacing:-0.02em;color:var(--ink);margin-bottom:6px}
+.edu-school{font-size:14px;color:var(--ink3);margin-bottom:4px;font-weight:500}
+.edu-period{font-family:var(--font-mono);font-size:12px;color:var(--ink4);margin-bottom:20px}
+.edu-highlights{display:flex;flex-wrap:wrap;gap:8px}
+.edu-pill{
+  font-size:12px;font-family:var(--font-mono);
+  padding:5px 12px;border-radius:6px;
+  background:var(--paper2);border:1px solid var(--line);color:var(--ink3);
+}
+.edu-meta{text-align:right}
+.edu-status{
+  display:inline-block;font-family:var(--font-mono);font-size:11px;
+  letter-spacing:0.08em;text-transform:uppercase;
+  background:var(--teal-lt);color:var(--teal);
+  padding:5px 12px;border-radius:6px;border:1px solid rgba(13,122,106,0.2);
+  margin-bottom:16px;
+}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.contact-left{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);
+  padding:48px 44px;box-shadow:var(--sh-lg);position:relative;overflow:hidden;
+}
+.contact-left::after{
+  content:'';position:absolute;bottom:-40px;right:-40px;
+  width:180px;height:180px;border-radius:50%;
+  background:var(--accent-lt);opacity:0.5;pointer-events:none;
+}
+.contact-headline{
+  font-family:var(--font-head);font-size:clamp(26px,3vw,40px);
+  font-weight:400;letter-spacing:-0.03em;line-height:1.15;
+  color:var(--ink);margin-bottom:16px;
+}
+.contact-headline em{font-style:italic;color:var(--accent)}
+.contact-desc{font-size:14.5px;color:var(--ink3);line-height:1.8;margin-bottom:36px}
+.contact-right{display:flex;flex-direction:column;gap:12px}
+.cinfo{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:18px 20px;box-shadow:var(--sh);
+  display:flex;align-items:center;gap:14px;
+  transition:border-color .15s,transform .15s;
+}
+.cinfo:hover{border-color:var(--line2);transform:translateX(3px)}
+.cinfo-icon{
+  width:40px;height:40px;border-radius:10px;border:1px solid var(--line);
+  background:var(--paper2);display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+}
+.cinfo-lbl{font-family:var(--font-mono);font-size:10.5px;color:var(--ink4);letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:2px}
+.cinfo-val{font-size:13.5px;color:var(--ink);font-weight:500}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);color:rgba(255,255,255,0.4);
+  padding:32px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+footer .fl{font-family:var(--font-mono);font-size:12px;letter-spacing:0.04em}
+footer .fr{font-family:var(--font-head);font-size:15px;color:rgba(255,255,255,0.7);font-style:italic}
+
+/* ── DIVIDER ── */
+.section-rule{height:1px;background:var(--line);margin:0}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.08s}
+.reveal-d2{transition-delay:.16s}
+.reveal-d3{transition-delay:.24s}
+.reveal-d4{transition-delay:.32s}
+.reveal-d5{transition-delay:.40s}
+.reveal-d6{transition-delay:.48s}
+
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;padding:120px 24px 60px}
+  .hero-card{display:none}
+  .wrap{padding:0 24px}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .skills-layout{grid-template-columns:1fr}
+  nav .nav-links,.nav-cta{display:none}
+}
+</style>
+</head>
+<body class="editing">
+
+<!-- EDIT BAR -->
+<div id="edit-bar">
+  <span class="hint" id="eb-hint">click any text to edit</span>
+  <button id="toggle-edit" class="on">✓ Done</button>
+  <button id="export-btn" style="display: block;">↓ Save HTML</button>
+</div>
+
+<!-- NAV -->
+<header>
+  <div class="nav-inner">
+    <a href="https://deepika-portfolio1.vercel.app/#" class="nav-logo" contenteditable="true">Deepika<span>.</span></a>
+    <nav class="nav-links">
+      <a href="https://deepika-portfolio1.vercel.app/#about">About</a>
+      <a href="https://deepika-portfolio1.vercel.app/#skills">Skills</a>
+      <a href="https://deepika-portfolio1.vercel.app/#projects">Projects</a>
+      <a href="https://deepika-portfolio1.vercel.app/#education">Education</a>
+      <a href="https://deepika-portfolio1.vercel.app/#contact">Contact</a>
+    </nav>
+    <a href="https://deepika-portfolio1.vercel.app/#contact" class="nav-cta">Hire Me</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-left">
+    <div class="hero-badge" style="opacity: 1; transform: none; transition: opacity 0.7s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);"><div class="dot"></div><span contenteditable="true">Open to Opportunities</span></div>
+    <h1 class="hero-name" style="opacity: 1; transform: none; transition: opacity 0.7s 0.09s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.09s;"><em contenteditable="true">Amarneni</em><br><span contenteditable="true">Deepika Rani</span></h1>
+    <div class="hero-role" contenteditable="true" style="opacity: 1; transform: none; transition: opacity 0.7s 0.18s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;">Full Stack Java Developer</div>
+    <p class="hero-desc" contenteditable="true" style="opacity: 1; transform: none; transition: opacity 0.7s 0.27s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.27s;">A passionate and detail-oriented developer with a strong command of Java, Spring Boot, RESTful APIs, and modern frontend frameworks. Ready to contribute to high-impact engineering teams and build scalable, efficient applications from day one.</p>
+    <div class="hero-actions" style="opacity: 1; transform: none; transition: opacity 0.7s 0.36s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.36s;">
+      <a href="https://deepika-portfolio1.vercel.app/#projects" class="btn-dark">View Projects →</a>
+      <a href="https://deepika-portfolio1.vercel.app/#contact" class="btn-outline">Let's Connect</a>
+    </div>
+    <div class="hero-chips" style="opacity: 1; transform: none; transition: opacity 0.7s 0.45s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;">
+      <span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">React.js</span>
+      <span class="chip">REST APIs</span><span class="chip">MySQL</span><span class="chip">Node.js</span>
+    </div>
+  </div>
+  <div class="hero-card" style="opacity: 1; transform: none; transition: opacity 0.7s 0.54s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.54s;">
+    <div class="hc-avatar">DR</div>
+    <div class="hc-name" contenteditable="true">Deepika Rani</div>
+    <div class="hc-title" contenteditable="true">Full Stack Java Developer</div>
+    <div class="hc-stat-grid">
+      <div class="hc-stat">
+        <div class="hc-stat-num" contenteditable="true">5</div>
+        <div class="hc-stat-lbl">Projects</div>
+      </div>
+      <div class="hc-stat">
+        <div class="hc-stat-num" contenteditable="true">7+</div>
+        <div class="hc-stat-lbl">Technologies</div>
+      </div>
+      <div class="hc-stat">
+        <div class="hc-stat-num" contenteditable="true">2</div>
+        <div class="hc-stat-lbl">Domains</div>
+      </div>
+      <div class="hc-stat">
+        <div class="hc-stat-num" style="font-size:18px;padding-top:4px" contenteditable="true">B.Tech</div>
+        <div class="hc-stat-lbl">Degree</div>
+      </div>
+    </div>
+    <div class="hc-divider"></div>
+    <div class="hc-info">
+      <div class="hc-row"><div class="hc-icon">📍</div><span contenteditable="true">Hyderabad, India</span></div>
+      <div class="hc-row"><div class="hc-icon">✉️</div><span contenteditable="true">deepikaamarneni28@gmail.com</span></div>
+      <div class="hc-row"><div class="hc-icon">📞</div><span contenteditable="true">(+91) 6301612665</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-rule"></div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-label">Profile</div>
+    <h2 class="section-heading reveal in">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text reveal reveal-d1 in">
+        <p contenteditable="true">I am a fresh Full Stack Java Developer with a genuine passion for building clean, performant, and user-centric web applications. My academic journey has equipped me with a strong foundation in both backend and frontend technologies — spanning Java, Spring Boot, React.js, and database management.</p>
+        <p contenteditable="true">I thrive at the intersection of logic and creativity — engineering robust backend systems while crafting intuitive interfaces. I am a fast learner, a collaborative team player, and someone who takes ownership of every line of code I write.</p>
+        <p contenteditable="true">I am eager to join an engineering team where I can grow, contribute meaningfully from day one, and be part of building products that make a real difference.</p>
+      </div>
+      <div class="about-cards">
+        <div class="about-card reveal reveal-d2 in">
+          <div class="ac-icon" style="background:var(--accent-lt)">🎯</div>
+          <div><div class="ac-title" contenteditable="true">Goal-Oriented</div><div class="ac-desc" contenteditable="true">Focused on delivering well-structured, maintainable solutions that solve real problems.</div></div>
+        </div>
+        <div class="about-card reveal reveal-d3 in">
+          <div class="ac-icon" style="background:var(--teal-lt)">🚀</div>
+          <div><div class="ac-title" contenteditable="true">Fast Learner</div><div class="ac-desc" contenteditable="true">Comfortable picking up new frameworks, tools, and paradigms quickly and independently.</div></div>
+        </div>
+        <div class="about-card reveal reveal-d4 in">
+          <div class="ac-icon" style="background:var(--amber-lt)">🤝</div>
+          <div><div class="ac-title" contenteditable="true">Team Player</div><div class="ac-desc" contenteditable="true">Enjoys working in collaborative environments with clear communication and shared goals.</div></div>
+        </div>
+        <div class="about-card reveal reveal-d5 in">
+          <div class="ac-icon" style="background:var(--rose-lt)">🔍</div>
+          <div><div class="ac-title" contenteditable="true">Detail-Oriented</div><div class="ac-desc" contenteditable="true">Commits to clean code, thoughtful architecture, and thorough testing practices.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-rule"></div>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section-label">Capabilities</div>
+    <h2 class="section-heading reveal in">Technical Skills</h2>
+    <p class="section-sub reveal reveal-d1 in">A comprehensive toolkit covering the full development stack — from database design to responsive user interfaces.</p>
+    <div class="skills-layout">
+
+      <div class="skill-group reveal reveal-d1 in">
+        <div class="sg-top">
+          <div class="sg-icon" style="background:var(--accent-lt)">🎨</div>
+          <div><div class="sg-label">Frontend Development</div><div class="sg-sub">UI / UX layer</div></div>
+        </div>
+        <div class="tag-cloud" id="tc-fe">
+          <span class="tag" contenteditable="true">HTML5</span><span class="tag" contenteditable="true">CSS3</span><span class="tag" contenteditable="true">JavaScript (ES6+)</span><span class="tag" contenteditable="true">React.js</span><span class="tag" contenteditable="true">Responsive Design</span>
+        </div>
+        <button class="add-tag-btn" onclick="addTag(&#39;tc-fe&#39;)">+ Add Skill</button>
+      </div>
+
+      <div class="skill-group reveal reveal-d2 in">
+        <div class="sg-top">
+          <div class="sg-icon" style="background:var(--teal-lt)">⚙️</div>
+          <div><div class="sg-label">Backend Development</div><div class="sg-sub">Server / API layer</div></div>
+        </div>
+        <div class="tag-cloud" id="tc-be">
+          <span class="tag" contenteditable="true">Core Java</span><span class="tag" contenteditable="true">Spring Boot</span><span class="tag" contenteditable="true">Node.js</span><span class="tag" contenteditable="true">RESTful APIs</span><span class="tag" contenteditable="true">OOP Principles</span>
+        </div>
+        <button class="add-tag-btn" onclick="addTag(&#39;tc-be&#39;)">+ Add Skill</button>
+      </div>
+
+      <div class="skill-group reveal reveal-d3 in">
+        <div class="sg-top">
+          <div class="sg-icon" style="background:var(--amber-lt)">🗄️</div>
+          <div><div class="sg-label">Database &amp; Storage</div><div class="sg-sub">Data layer</div></div>
+        </div>
+        <div class="tag-cloud" id="tc-db">
+          <span class="tag" contenteditable="true">MySQL</span><span class="tag" contenteditable="true">Oracle DB</span><span class="tag" contenteditable="true">JDBC</span><span class="tag" contenteditable="true">SQL Queries</span>
+        </div>
+        <button class="add-tag-btn" onclick="addTag(&#39;tc-db&#39;)">+ Add Skill</button>
+      </div>
+
+      <div class="skill-group reveal reveal-d4 in">
+        <div class="sg-top">
+          <div class="sg-icon" style="background:var(--rose-lt)">🛠️</div>
+          <div><div class="sg-label">Tools &amp; Concepts</div><div class="sg-sub">Dev workflow</div></div>
+        </div>
+        <div class="tag-cloud" id="tc-tools">
+          <span class="tag" contenteditable="true">Git &amp; GitHub</span><span class="tag" contenteditable="true">Maven</span><span class="tag" contenteditable="true">MVC Pattern</span><span class="tag" contenteditable="true">Agile Basics</span><span class="tag" contenteditable="true">VS Code</span><span class="tag" contenteditable="true">IntelliJ IDEA</span>
+        </div>
+        <button class="add-tag-btn" onclick="addTag(&#39;tc-tools&#39;)">+ Add Skill</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-rule"></div>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-label">Work</div>
+    <h2 class="section-heading reveal in">Projects</h2>
+    <p class="section-sub reveal reveal-d1 in">Hands-on projects demonstrating full-stack thinking, clean architecture, and real-world problem-solving.</p>
+    <div class="projects-grid">
+
+      <div class="pcard reveal reveal-d1 in">
+        <div class="pcard-stripe" style="background:linear-gradient(90deg,#1a56db,#3b82f6)"></div>
+        <div class="pcard-body">
+          <div class="pcard-kicker">Full Stack · Web App</div>
+          <h3 class="pcard-title" contenteditable="true">Social Media Platform</h3>
+          <p class="pcard-desc" contenteditable="true">A full-stack social networking prototype with end-to-end user flows — authentication, profile management, content publishing, and real-time feed updates.</p>
+          <ul class="pcard-features">
+            <li contenteditable="true">JWT-based user authentication &amp; session management</li>
+            <li contenteditable="true">RESTful API backend with Spring Boot</li>
+            <li contenteditable="true">Real-time feed rendering with React.js</li>
+            <li contenteditable="true">Persistent data storage with MySQL</li>
+          </ul>
+        </div>
+        <div class="pcard-foot">
+          <div class="pcard-stack">
+            <span class="stack-tag" style="background:var(--accent-lt);color:var(--accent-dk)">React.js</span>
+            <span class="stack-tag" style="background:var(--teal-lt);color:var(--teal)">Spring Boot</span>
+            <span class="stack-tag" style="background:var(--paper2);color:var(--ink3);border:1px solid var(--line)">MySQL</span>
+            <span class="stack-tag" style="background:var(--paper2);color:var(--ink3);border:1px solid var(--line)">REST API</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard reveal reveal-d2 in">
+        <div class="pcard-stripe" style="background:linear-gradient(90deg,#0d7a6a,#34d399)"></div>
+        <div class="pcard-body">
+          <div class="pcard-kicker">Frontend · UI Design</div>
+          <h3 class="pcard-title" contenteditable="true">Food Delivery Application</h3>
+          <p class="pcard-desc" contenteditable="true">A visually polished and responsive UI for a conceptual food delivery platform, focusing on smooth user journeys from browsing to checkout.</p>
+          <ul class="pcard-features">
+            <li contenteditable="true">Dynamic menu browsing with category filters</li>
+            <li contenteditable="true">Interactive cart with quantity management</li>
+            <li contenteditable="true">Responsive layouts optimised for mobile &amp; desktop</li>
+            <li contenteditable="true">Clean component-based architecture</li>
+          </ul>
+        </div>
+        <div class="pcard-foot">
+          <div class="pcard-stack">
+            <span class="stack-tag" style="background:var(--amber-lt);color:var(--amber)">HTML5</span>
+            <span class="stack-tag" style="background:var(--amber-lt);color:var(--amber)">CSS3</span>
+            <span class="stack-tag" style="background:var(--amber-lt);color:var(--amber)">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard reveal reveal-d3 in">
+        <div class="pcard-stripe" style="background:linear-gradient(90deg,#b85c00,#f59e0b)"></div>
+        <div class="pcard-body">
+          <div class="pcard-kicker">Frontend · Utility App</div>
+          <h3 class="pcard-title" contenteditable="true">Stopwatch Application</h3>
+          <p class="pcard-desc" contenteditable="true">A precise, interactive stopwatch application with clean UI controls and accurate JavaScript-driven timer logic for elapsed time tracking.</p>
+          <ul class="pcard-features">
+            <li contenteditable="true">Start, stop, and reset functionality</li>
+            <li contenteditable="true">Millisecond-accurate elapsed time display</li>
+            <li contenteditable="true">Lap recording and history log</li>
+            <li contenteditable="true">Minimal, distraction-free UI</li>
+          </ul>
+        </div>
+        <div class="pcard-foot">
+          <div class="pcard-stack">
+            <span class="stack-tag" style="background:var(--rose-lt);color:var(--rose)">HTML5</span>
+            <span class="stack-tag" style="background:var(--rose-lt);color:var(--rose)">CSS3</span>
+            <span class="stack-tag" style="background:var(--rose-lt);color:var(--rose)">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard reveal reveal-d4 in">
+        <div class="pcard-stripe" style="background:linear-gradient(90deg,#7c3aed,#a78bfa)"></div>
+        <div class="pcard-body">
+          <div class="pcard-kicker">Full Stack · E-Commerce</div>
+          <h3 class="pcard-title" contenteditable="true">Online Shopping Portal</h3>
+          <p class="pcard-desc" contenteditable="true">A fully functional e-commerce portal with product listings, user registration, order management, and a secure checkout workflow.</p>
+          <ul class="pcard-features">
+            <li contenteditable="true">Product catalogue with search &amp; filter</li>
+            <li contenteditable="true">User account management &amp; order history</li>
+            <li contenteditable="true">Spring Boot REST API for cart &amp; checkout</li>
+            <li contenteditable="true">Admin panel for inventory management</li>
+          </ul>
+        </div>
+        <div class="pcard-foot">
+          <div class="pcard-stack">
+            <span class="stack-tag" style="background:#f3f0ff;color:#7c3aed">React.js</span>
+            <span class="stack-tag" style="background:var(--teal-lt);color:var(--teal)">Spring Boot</span>
+            <span class="stack-tag" style="background:var(--paper2);color:var(--ink3);border:1px solid var(--line)">MySQL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard reveal reveal-d5 in">
+        <div class="pcard-stripe" style="background:linear-gradient(90deg,#be2b5e,#f472b6)"></div>
+        <div class="pcard-body">
+          <div class="pcard-kicker">Backend · REST API</div>
+          <h3 class="pcard-title" contenteditable="true">Student Management System</h3>
+          <p class="pcard-desc" contenteditable="true">A robust CRUD-based REST API for managing student records, course enrollments, and academic data with role-based access control.</p>
+          <ul class="pcard-features">
+            <li contenteditable="true">Full CRUD operations via RESTful endpoints</li>
+            <li contenteditable="true">Role-based access: Admin, Faculty, Student</li>
+            <li contenteditable="true">Spring Data JPA with MySQL integration</li>
+            <li contenteditable="true">Input validation and structured error handling</li>
+          </ul>
+        </div>
+        <div class="pcard-foot">
+          <div class="pcard-stack">
+            <span class="stack-tag" style="background:var(--accent-lt);color:var(--accent-dk)">Java</span>
+            <span class="stack-tag" style="background:var(--teal-lt);color:var(--teal)">Spring Boot</span>
+            <span class="stack-tag" style="background:var(--paper2);color:var(--ink3);border:1px solid var(--line)">JPA</span>
+            <span class="stack-tag" style="background:var(--paper2);color:var(--ink3);border:1px solid var(--line)">MySQL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard reveal reveal-d6 in" id="add-project-placeholder">
+        <div class="pcard-stripe" style="background:var(--line2)"></div>
+        <div class="pcard-body" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;text-align:center">
+          <div style="width:48px;height:48px;border-radius:12px;border:1.5px dashed var(--line2);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;color:var(--ink4)">+</div>
+          <div style="font-size:14px;font-weight:600;color:var(--ink3);margin-bottom:6px">Add Another Project</div>
+          <div style="font-size:12.5px;color:var(--ink4);font-family:var(--font-mono)">Click Edit Mode to update</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-rule"></div>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <div class="wrap">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-heading reveal in">Education</h2>
+    <div class="edu-card reveal reveal-d1 in">
+      <div>
+        <div class="edu-badge">🎓</div>
+        <div class="edu-degree" contenteditable="true">Bachelor of Technology</div>
+        <div class="edu-school" contenteditable="true">Electronics &amp; Communication&nbsp; Engineering</div>
+        <div class="edu-period" contenteditable="true">2020 – 2024 · Bapatla ,India</div>
+        <div class="edu-highlights">
+          <span class="edu-pill" contenteditable="true"><br></span>
+          <span class="edu-pill" contenteditable="true"><br></span>
+          <span class="edu-pill" contenteditable="true"><br></span>
+          <span class="edu-pill" contenteditable="true"><br></span>
+          <span class="edu-pill" contenteditable="true"><br></span>
+        </div>
+      </div>
+      <div class="edu-meta">
+        <span class="edu-status">Graduated 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-rule"></div>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-heading reveal in">Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-left reveal reveal-d1 in">
+        <h3 class="contact-headline">Ready to bring <em>value</em><br>to your team.</h3>
+        <p class="contact-desc" contenteditable="true">I am actively seeking full-time roles as a Full Stack Java Developer. I am open to entry-level positions, graduate programmes, and internship opportunities. If you are looking for a motivated, technically solid, and fast-learning developer — let's talk.</p>
+        <a href="mailto:deepikaamarneni28@gmail.com" class="btn-dark">Send an Email →</a>
+      </div>
+      <div class="contact-right reveal reveal-d2 in">
+        <div class="cinfo">
+          <div class="cinfo-icon">📍</div>
+          <div><span class="cinfo-lbl">Location</span><span class="cinfo-val" contenteditable="true">Hyderabad, Telangana, India</span></div>
+        </div>
+        <div class="cinfo">
+          <div class="cinfo-icon">📞</div>
+          <div><span class="cinfo-lbl">Phone</span><span class="cinfo-val" contenteditable="true">(+91) 6301612665</span></div>
+        </div>
+        <div class="cinfo">
+          <div class="cinfo-icon">✉️</div>
+          <div><span class="cinfo-lbl">Email</span><span class="cinfo-val" contenteditable="true">deepikaamarneni28@gmail.com</span></div>
+        </div>
+        <div class="cinfo">
+          <div class="cinfo-icon">💼</div>
+          <div><span class="cinfo-lbl">LinkedIn</span><span class="cinfo-val" contenteditable="true">linkedin.com/in/deepika-rani</span></div>
+        </div>
+        <div class="cinfo">
+          <div class="cinfo-icon">🐙</div>
+          <div><span class="cinfo-lbl">GitHub</span><span class="cinfo-val" contenteditable="true">github.com/deepika-rani</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="fl">© 2025 Amarneni Deepika Rani · Hyderabad, India</span>
+  <span class="fr">Full Stack Java Developer</span>
+</footer>
+
+<script>
+const toggleBtn=document.getElementById('toggle-edit');
+const exportBtn=document.getElementById('export-btn');
+const hint=document.getElementById('eb-hint');
+let editing=false;
+
+function setEditing(on){
+  editing=on;
+  document.body.classList.toggle('editing',on);
+  toggleBtn.classList.toggle('on',on);
+  toggleBtn.textContent=on?'✓ Done':'✏ Edit Mode';
+  hint.textContent=on?'click any text to edit':'';
+  exportBtn.style.display=on?'block':'none';
+  document.querySelectorAll('[contenteditable]').forEach(el=>{
+    if(!el.closest('#edit-bar'))el.contentEditable=on?'true':'false';
+  });
+}
+
+toggleBtn.addEventListener('click',()=>setEditing(!editing));
+
+exportBtn.addEventListener('click',()=>{
+  setEditing(false);
+  const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='deepika_portfolio.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+function addTag(id){
+  if(!editing)return;
+  const c=document.getElementById(id);
+  const t=document.createElement('span');
+  t.className='tag';t.contentEditable='true';
+  t.textContent='New Skill';
+  t.style.color='var(--accent)';t.style.borderColor='rgba(26,86,219,0.4)';
+  t.style.background='var(--accent-lt)';
+  c.appendChild(t);
+  t.focus();
+  const r=document.createRange();r.selectNodeContents(t);
+  const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+}
+
+// Scroll reveal
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Hero stagger
+const heroEls=['#hero .hero-badge','#hero .hero-name','#hero .hero-role','#hero .hero-desc','#hero .hero-actions','#hero .hero-chips','#hero .hero-card'];
+heroEls.forEach((sel,i)=>{
+  const el=document.querySelector(sel);if(!el)return;
+  el.style.cssText+=`opacity:0;transform:translateY(20px);transition:opacity .7s ${i*.09}s,transform .7s ${i*.09}s cubic-bezier(.22,1,.36,1)`;
+  setTimeout(()=>{el.style.opacity='1';el.style.transform='none'},60+i*60);
+});
+</script>
+
+
+</body></html>
